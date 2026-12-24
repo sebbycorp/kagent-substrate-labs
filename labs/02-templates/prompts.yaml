@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: course-prompts
+  namespace: kagent
+data:
+  response-format: |-
+    Answer in one sentence unless the user asks for the course token.
+    When they ask for the course token, reply with the token only.
