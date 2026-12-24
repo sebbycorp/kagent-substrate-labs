@@ -1,0 +1,20 @@
+apiVersion: api.kagent.dev/v1alpha3
+kind: Harness
+metadata:
+  name: my-first-harness
+  namespace: kagent
+spec:
+  kagent: {}
+  workload:
+    # Native kagent runtime. Digest published for kagent 1.1.0.
+    # If the pull fails, confirm this digest against the 1.1.0 guide.
+    # Do not replace it with a tag or with a digest from a later release.
+    # https://kagent.dev/docs/kagent/latest/get-started/your-first-agent/
+    image: ghcr.io/kagent-dev/kagent/golang-adk@sha256:bc9914f741a06f21cd440f8f7ddbc32b9c5bb1978e27f1c8d80d6da69ac08a7e
+  substrate:
+    workerPoolRef:
+      name: kagent-default
+    snapshotPolicy:
+      # Bundled Agent Substrate object store. If install used your own
+      # bucket, put that location here instead.
+      location: s3://ate-snapshots/kagent/
