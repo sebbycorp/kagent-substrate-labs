@@ -1,0 +1,14 @@
+apiVersion: api.kagent.dev/v1alpha3
+kind: AgentTemplate
+metadata:
+  name: release-writer
+  namespace: kagent
+spec:
+  modelConfig:
+    name: default-model-config
+  description: Writes release notes from commit subjects.
+  systemPrompt: You help maintainers turn commit history into release notes.
+  skills:
+    - name: release-notes
+      source:
+        oci: ${SKILL_OCI}
