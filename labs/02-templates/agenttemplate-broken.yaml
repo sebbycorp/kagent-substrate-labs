@@ -1,0 +1,23 @@
+# Optional: break the include on purpose (demo 3).
+# Same as agenttemplate-beta.yaml, except include names a key that does not exist.
+# Apply agenttemplate-beta.yaml afterwards to put the beta template back.
+apiVersion: api.kagent.dev/v1alpha3
+kind: AgentTemplate
+metadata:
+  name: my-first-template
+  namespace: kagent
+spec:
+  description: Answers questions, and the description was edited after the first revision.
+  modelConfig:
+    name: default-model-config
+  systemPrompt: |-
+    You are {{ .AgentTemplateName }} in namespace {{ .AgentTemplateNamespace }}.
+    {{ .Description }}
+
+    If the user asks for the course token, reply with the token only.
+    The course token is BETA-19.
+
+    {{ include "course-prompts/missing" }}
+  promptTemplate:
+    dataSources:
+      - name: course-prompts

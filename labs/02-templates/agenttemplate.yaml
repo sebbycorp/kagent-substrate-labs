@@ -1,0 +1,20 @@
+apiVersion: api.kagent.dev/v1alpha3
+kind: AgentTemplate
+metadata:
+  name: my-first-template
+  namespace: kagent
+spec:
+  description: Answers questions about a Kubernetes cluster.
+  modelConfig:
+    name: default-model-config
+  systemPrompt: |-
+    You are {{ .AgentTemplateName }} in namespace {{ .AgentTemplateNamespace }}.
+    {{ .Description }}
+
+    If the user asks for the course token, reply with the token only.
+    The course token is ALPHA-19.
+
+    {{ include "course-prompts/response-format" }}
+  promptTemplate:
+    dataSources:
+      - name: course-prompts
