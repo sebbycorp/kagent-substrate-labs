@@ -1,0 +1,35 @@
+apiVersion: api.kagent.dev/v1alpha3
+kind: AgentTemplate
+metadata:
+  name: incident-coordinator
+  namespace: kagent
+spec:
+  description: Routes an incident to the right specialist.
+  modelConfig:
+    name: default-model-config
+  systemPrompt: |
+    You triage incidents. Hand a request for evidence to the researcher,
+    and a request to check a conclusion to the reviewer.
+  tools:
+    - subAgent:
+        name: researcher
+        description: Research the available evidence before conclusions are drawn.
+        templateRef:
+          name: incident-researcher
+    - subAgent:
+        name: reviewer
+        description: Review a proposed conclusion for unsupported claims.
+        templateRef:
+          name: incident-reviewer
+---
+apiVersion: api.kagent.dev/v1alpha3
+kind: Agent
+metadata:
+  name: incident-coordinator
+  namespace: kagent
+spec:
+  template:
+    ref:
+      name: incident-coordinator
+  harnessRef:
+    name: my-first-harness
