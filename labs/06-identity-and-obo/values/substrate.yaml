@@ -1,0 +1,18 @@
+# Extra Substrate values for lesson 6. The enterprise egress gateway performs
+# token propagation and the OBO exchange. Rendered with envsubst.
+images:
+  agentgateway: "${AGENTGATEWAY_IMAGE}"
+atenetEgress:
+  extraCredentialProviders:
+    - name: caller-token.kagent.dev
+      address: kagent-credential-provider.${KAGENT_NS}.svc:8086
+      cacheTtl: 0s
+  entTokenExchanges:
+    - name: "${TOKEN_EXCHANGE_NAME}"
+      actorJwt:
+        audiences: ["${STS_TOKEN_URL}"]
+        expirationSeconds: 900
+      tokenEndpoint:
+        host: "${STS_HOST}:7777"
+        path: /oauth2/token
+      allowSubjectFromActorHeader: false
