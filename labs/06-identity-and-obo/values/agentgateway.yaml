@@ -1,0 +1,41 @@
+# agentgateway control plane, installed so the lab has an STS.
+# Follows the on-behalf-of guide: Keycloak validates the user token, Substrate's
+# IdP validates the Actor JWT, and may_act is skipped because each Session is a
+# different Actor.
+licensing:
+  licenseKey: "${AGENTGATEWAY_LICENSE_KEY}"
+
+tokenExchange:
+  enabled: true
+  issuer: "${STS_ISSUER}"
+  tokenExpiration: 5m
+  skipMayActClaimValidation: true
+  allowedSubjectClaims: [preferred_username]
+  subjectValidators:
+    - validatorType: remote
+      issuer: "${KEYCLOAK_ISSUER}"
+      remoteConfig:
+        url: "${KEYCLOAK_ISSUER}/protocol/openid-connect/certs"
+  actorValidators:
+    - validatorType: remote
+      issuer: https://idp.ate-system.svc
+      remoteConfig:
+        url: https://idp.ate-system.svc/openid/v1/jwks
+  apiValidators:
+    - validatorType: k8s
+
+controller:
+  extraEnv:
+    SSL_CERT_DIR: /etc/ate-trust
+  extraVolumes:
+    - name: ate-servicedns-trust
+      projected:
+        sources:
+          - clusterTrustBundle:
+              signerName: servicedns.podcert.ate.dev/identity
+              labelSelector: {}
+              path: servicedns-ca.pem
+  extraVolumeMounts:
+    - name: ate-servicedns-trust
+      mountPath: /etc/ate-trust
+      readOnly: true

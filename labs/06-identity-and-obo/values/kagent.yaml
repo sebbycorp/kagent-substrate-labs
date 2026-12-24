@@ -1,0 +1,36 @@
+# Extra kagent values for lesson 6, applied on top of `kagent install`.
+# Rendered with envsubst by scripts/04-kagent.sh.
+global:
+  cluster: ${CLUSTER_NAME}
+  telemetry:
+    backend: postgres
+clickhouse:
+  enabled: false
+
+enterprise:
+  oidc:
+    issuer: ${KEYCLOAK_ISSUER}
+    clientId: kagent-backend
+    secret: kagent-backend-lab-secret
+    allowedAudiences: [kagent-enterprise-api]
+    displayNameClaims: [preferred_username]
+    cli:
+      clientId: obo-cli
+  ui:
+    frontend:
+      oidc:
+        clientId: kagent-ui
+  tokenPropagation:
+    enabled: true
+  onBehalfOf:
+    tokenExchangeName: ${TOKEN_EXCHANGE_NAME}
+
+substrateWorkerPool:
+  replicas: 3
+  sandboxClass: gvisor
+
+harnesses:
+  claude:
+    enabled: false
+  codex:
+    enabled: false
