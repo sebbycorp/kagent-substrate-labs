@@ -1,0 +1,21 @@
+apiVersion: api.kagent.dev/v1alpha3
+kind: AgentTemplate
+metadata:
+  name: cluster-reader
+  namespace: kagent
+spec:
+  description: Reads cluster state with two Kubernetes tools.
+  modelConfig:
+    name: default-model-config
+  systemPrompt: |-
+    You are a concise assistant with read access to a Kubernetes cluster.
+    Use your tools to answer questions about what is running in the cluster.
+    When a question cannot be answered from the tools that you have, say so.
+  tools:
+    - mcp:
+        server:
+          kind: RemoteMCPServer
+          name: kagent-tool-server
+        tools:
+          - k8s_get_resources
+          - k8s_get_pod_logs
