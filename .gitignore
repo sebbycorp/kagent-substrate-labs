@@ -1,0 +1,26 @@
+# Lab 6 state. License keys stay in the environment.
+labs/06-identity-and-obo/.bin/
+labs/06-identity-and-obo/.out/
+
+# Local lab state saved by the scripts
+labs/*/.session-id*
+labs/*/.sessions-created
+labs/*/.prev-revision
+labs/*/.baseline-version
+labs/*/.upgrade-session-id
+labs/*/.tool-session-id
+labs/*/.schedule-id
+labs/*/.execution-id
+labs/*/.context-id
+labs/*/.last-a2a.json
+labs/*/.last-mcp.txt
+labs/*/.last-reply.json
+labs/*/.skill-oci
+labs/*/.plugin-oci
+labs/*/.new-session-id
+labs/*/.beta-session-id
+labs/11-memory/.lesson11-state/
+
+**/__pycache__/
+*.pyc
+.DS_Store
