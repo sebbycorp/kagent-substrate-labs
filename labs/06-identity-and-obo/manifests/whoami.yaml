@@ -1,0 +1,67 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: whoami-${DEST}
+  namespace: ${POC_NS}
+  labels:
+    app: whoami-${DEST}
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: whoami-${DEST}
+  template:
+    metadata:
+      labels:
+        app: whoami-${DEST}
+    spec:
+      containers:
+        - name: whoami
+          image: ${POC_IMAGE}
+          imagePullPolicy: IfNotPresent
+          command: ["python", "/app/whoami.py"]
+          env:
+            - name: DESTINATION_NAME
+              value: "${DEST}"
+            - name: TRUSTED_ISSUERS
+              value: "${KEYCLOAK_ISSUER},${STS_ISSUER}"
+            - name: EXPECTED_AUDIENCE
+              value: "https://whoami-${DEST}.${POC_NS}.svc.cluster.local"
+            - name: EXCHANGE_ISSUER
+              value: "${STS_ISSUER}"
+          ports:
+            - name: https
+              containerPort: 8443
+            - name: admin
+              containerPort: 9090
+          readinessProbe:
+            tcpSocket:
+              port: https
+          volumeMounts:
+            - name: tls
+              mountPath: /tls
+              readOnly: true
+          resources:
+            requests:
+              cpu: 10m
+              memory: 32Mi
+      volumes:
+        - name: tls
+          secret:
+            secretName: whoami-${DEST}-tls
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: whoami-${DEST}
+  namespace: ${POC_NS}
+spec:
+  selector:
+    app: whoami-${DEST}
+  ports:
+    - name: https
+      port: 443
+      targetPort: https
+    - name: admin
+      port: 9090
+      targetPort: admin
