@@ -1,0 +1,10 @@
+apiVersion: api.kagent.dev/v1alpha3
+kind: AgentTemplate
+metadata:
+  name: memory-agent
+  namespace: kagent
+spec:
+  description: Remembers facts across Sessions.
+  modelConfig:
+    name: default-model-config
+  systemPrompt: You are a concise assistant. Save durable facts the user asks you to remember.
