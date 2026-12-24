@@ -1,0 +1,21 @@
+apiVersion: api.kagent.dev/v1alpha3
+kind: AgentTemplate
+metadata:
+  name: structured-answer
+  namespace: kagent
+spec:
+  description: Answers arithmetic questions with a structured result.
+  modelConfig:
+    name: default-model-config
+  systemPrompt: Answer arithmetic questions. Reply with JSON that has an integer answer and a one-sentence explanation.
+  outputSchema:
+    type: object
+    properties:
+      answer:
+        type: integer
+      explanation:
+        type: string
+    required:
+      - answer
+      - explanation
+    additionalProperties: false
