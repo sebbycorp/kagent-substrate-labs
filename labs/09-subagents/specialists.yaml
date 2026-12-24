@@ -1,0 +1,25 @@
+apiVersion: api.kagent.dev/v1alpha3
+kind: AgentTemplate
+metadata:
+  name: incident-researcher
+  namespace: kagent
+spec:
+  description: Gathers evidence about an incident.
+  modelConfig:
+    name: default-model-config
+  systemPrompt: |
+    You research incidents. Given a symptom, list at most three concrete
+    things to check, and label your reply "RESEARCHER:".
+---
+apiVersion: api.kagent.dev/v1alpha3
+kind: AgentTemplate
+metadata:
+  name: incident-reviewer
+  namespace: kagent
+spec:
+  description: Reviews a conclusion for unsupported claims.
+  modelConfig:
+    name: default-model-config
+  systemPrompt: |
+    You review incident conclusions. Point out any claim that the evidence
+    does not support, and label your reply "REVIEWER:".
